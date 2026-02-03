@@ -1,38 +1,229 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* MAIN CONTAINER */
+.container {
   min-height: 100vh;
+  text-align: center;
+  padding-top: 12vh;
+  color: white;
+  transition: background 0.6s ease;
+}
+
+/* HEADER */
+h1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 3rem;
+  margin-bottom: 25px;
+}
+
+/* HERO SECTION */
+.hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 14px;
+}
+
+/* INPUT */
+input {
+  padding: 12px;
+  width: 260px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+}
+
+/* MODE TOGGLE */
+.mode-toggle {
+  margin: 10px 0;
+}
+
+.mode-toggle button {
+  margin: 0 6px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid white;
+  background: transparent;
   color: white;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.mode-toggle button.active {
+  background: black;
 }
 
-@keyframes App-logo-spin {
+.mode-toggle button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* BUTTONS */
+button {
+  padding: 12px 22px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:disabled {
+  background: #444;
+}
+
+/* ROAST CARD */
+.roast-card {
+  margin-top: 40px;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 25px;
+  border-radius: 12px;
+  font-size: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: pop 0.4s ease-in-out;
+}
+
+/* COPY BUTTON */
+.roast-actions {
+  margin-top: 10px;
+}
+
+/* REACTIONS */
+.reactions {
+  margin-top: 12px;
+}
+
+.reactions button {
+  margin: 0 6px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.reactions button:active {
+  transform: scale(1.3);
+}
+
+/* STATS */
+.stats-card {
+  margin: 18px auto;
+  padding: 14px;
+  max-width: 360px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+}
+
+/* HISTORY */
+.history {
+  margin-top: 40px;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.history-item {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* LEFT LEADERBOARD */
+.leaderboard-left {
+  position: fixed;
+  left: 40px;
+  top: 55%;
+  transform: translateY(-50%);
+  width: 260px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: slideIn 0.6s ease-out forwards;
+}
+
+/* FILTER */
+.lb-filter {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.lb-filter button {
+  flex: 1;
+  margin: 0 4px;
+}
+
+/* LEADERBOARD ROW */
+.leaderboard-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* 🥇 TOP 1 */
+.top-one {
+  border: 1px solid gold;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+/* 👤 CURRENT USER */
+.current-user {
+  outline: 2px solid #00ffd5;
+  background: rgba(0, 255, 213, 0.15);
+}
+
+/* EMPTY STATE */
+.leaderboard-empty {
+  text-align: center;
+  opacity: 0.7;
+  padding: 20px 10px;
+  font-size: 14px;
+}
+
+/* ANIMATIONS */
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translate(-40px, -50%);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .leaderboard-left {
+    display: none;
   }
 }
